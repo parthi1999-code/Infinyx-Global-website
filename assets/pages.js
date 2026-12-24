@@ -80,3 +80,88 @@
     form.addEventListener('input', function (ev) { if (ev.target.getAttribute('aria-invalid') === 'true') err(ev.target, ev.target.id + '-err', ''); });
   }
 })();
+
+/* CIO sample records: contacts dashboard preview (region tabs, search, layout switch, record drawer) */
+(function () {
+  var d = document.querySelector('.cdash');
+  if (!d) return;
+  var cards = [].slice.call(d.querySelectorAll('.cdash-card'));
+  var input = d.querySelector('.cdash-search input');
+  var tabs = [].slice.call(d.querySelectorAll('.cdash-tab'));
+  var empty = d.querySelector('.cdash-empty');
+  var count = d.querySelector('.cdash-count');
+  var region = 'all';
+  function filter() {
+    var q = input.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (region === 'all' || c.getAttribute('data-region') === region) &&
+        (!q || c.getAttribute('data-search').indexOf(q) !== -1);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    empty.querySelector('.cdash-e-intl').hidden = region !== 'intl';
+    empty.querySelector('.cdash-e-q').hidden = region === 'intl';
+    count.textContent = shown;
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      region = t.getAttribute('data-region');
+      tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      filter();
+    });
+  });
+  input.addEventListener('input', filter);
+  var views = [].slice.call(d.querySelectorAll('.cdash-view button'));
+  views.forEach(function (b) {
+    b.addEventListener('click', function () {
+      d.setAttribute('data-view', b.getAttribute('data-view'));
+      views.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  var find = d.querySelector('.cdash-find');
+  if (find) find.addEventListener('click', function () { input.focus(); });
+
+  var drawer = d.querySelector('.cdash-drawer');
+  var dl = drawer.querySelector('.cdash-dl');
+  var dav = drawer.querySelector('.cdash-dav');
+  var closeBtn = drawer.querySelector('.cdash-x');
+  var opener = null;
+  var FIELDS = [['company', 'Company'], ['industry', 'Industry sector'], ['type', 'Company type'],
+    ['revenue', 'Revenue range'], ['state', 'Headquarters state'], ['size', 'Employee size']];
+  function row(label, value) {
+    var w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = value;
+    w.appendChild(dt); w.appendChild(dd);
+    return w;
+  }
+  function open(card, btn) {
+    var av = card.querySelector('.cdash-av');
+    dav.textContent = av.textContent;
+    dav.setAttribute('style', av.getAttribute('style'));
+    drawer.querySelector('.cdash-name').textContent = card.querySelector('.cdash-name').textContent;
+    drawer.querySelector('.cdash-drole').textContent = card.querySelector('.cdash-role').textContent;
+    dl.textContent = '';
+    dl.appendChild(row('Email', card.querySelector('.cdash-mail span').textContent));
+    dl.appendChild(row('Phone', card.querySelector('.cdash-tel').textContent));
+    FIELDS.forEach(function (f) { dl.appendChild(row(f[1], card.getAttribute('data-' + f[0]))); });
+    drawer.scrollTop = 0;
+    opener = btn;
+    cards.forEach(function (c) { c.querySelector('.cdash-more').setAttribute('aria-expanded', String(c === card)); });
+    d.classList.add('open');
+    setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 60);
+  }
+  function close() {
+    if (!d.classList.contains('open')) return;
+    d.classList.remove('open');
+    cards.forEach(function (c) { c.querySelector('.cdash-more').setAttribute('aria-expanded', 'false'); });
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('.cdash-more');
+    if (b) open(b.closest('.cdash-card'), b);
+  });
+  closeBtn.addEventListener('click', close);
+  d.querySelector('.cdash-shade').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
