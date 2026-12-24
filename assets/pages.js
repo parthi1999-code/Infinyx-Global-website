@@ -81,7 +81,7 @@
   }
 })();
 
-/* CIO sample records: contacts dashboard preview (region tabs, search, layout switch, record drawer) */
+/* List pages, sample records: contacts dashboard preview (segment tabs, search, layout switch, record drawer) */
 (function () {
   var d = document.querySelector('.cdash');
   if (!d) return;
@@ -90,28 +90,50 @@
   var tabs = [].slice.call(d.querySelectorAll('.cdash-tab'));
   var empty = d.querySelector('.cdash-empty');
   var count = d.querySelector('.cdash-count');
-  var region = 'all';
+  var tag = 'all';
   function filter() {
-    var q = input.value.trim().toLowerCase(), shown = 0;
+    var q = input.value.trim().toLowerCase(), inTag = 0, shown = 0;
     cards.forEach(function (c) {
-      var ok = (region === 'all' || c.getAttribute('data-region') === region) &&
-        (!q || c.getAttribute('data-search').indexOf(q) !== -1);
+      var t = tag === 'all' || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') !== -1;
+      var ok = t && (!q || c.getAttribute('data-search').indexOf(q) !== -1);
+      if (t) inTag++;
       c.hidden = !ok;
       if (ok) shown++;
     });
     empty.hidden = shown > 0;
-    empty.querySelector('.cdash-e-intl').hidden = region !== 'intl';
-    empty.querySelector('.cdash-e-q').hidden = region === 'intl';
-    count.textContent = shown;
+    empty.querySelector('.cdash-e-tag').hidden = inTag > 0;
+    empty.querySelector('.cdash-e-q').hidden = inTag === 0;
+    fold();
   }
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
-      region = t.getAttribute('data-region');
+      tag = t.getAttribute('data-tag');
       tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
       filter();
     });
   });
   input.addEventListener('input', filter);
+  var more = d.querySelector('.cdash-all');
+  var mqPhone = window.matchMedia('(max-width:734px)'), mqTab = window.matchMedia('(max-width:1024px)');
+  var expanded = false;
+  function fold() {
+    var cap = mqPhone.matches ? 4 : mqTab.matches ? 6 : Infinity;
+    var limit = expanded ? Infinity : cap;
+    var vis = cards.filter(function (c) { return !c.hidden; });
+    vis.forEach(function (c, i) { c.classList.toggle('cdash-fold', i >= limit); });
+    cards.forEach(function (c) { if (c.hidden) c.classList.remove('cdash-fold'); });
+    more.hidden = vis.length <= cap;
+    more.textContent = expanded ? 'Show fewer records' : 'Show all ' + vis.length + ' records';
+    more.setAttribute('aria-expanded', String(expanded));
+    count.textContent = Math.min(vis.length, limit);
+  }
+  more.addEventListener('click', function () {
+    expanded = !expanded;
+    fold();
+    if (!expanded) more.scrollIntoView({ block: 'nearest' });
+  });
+  [mqPhone, mqTab].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', fold); else m.addListener(fold); });
+  fold();
   var views = [].slice.call(d.querySelectorAll('.cdash-view button'));
   views.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -127,14 +149,6 @@
   var dav = drawer.querySelector('.cdash-dav');
   var closeBtn = drawer.querySelector('.cdash-x');
   var opener = null;
-  var FIELDS = [['company', 'Company'], ['industry', 'Industry sector'], ['type', 'Company type'],
-    ['revenue', 'Revenue range'], ['state', 'Headquarters state'], ['size', 'Employee size']];
-  function row(label, value) {
-    var w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-    dt.textContent = label; dd.textContent = value;
-    w.appendChild(dt); w.appendChild(dd);
-    return w;
-  }
   function open(card, btn) {
     var av = card.querySelector('.cdash-av');
     dav.textContent = av.textContent;
@@ -142,9 +156,7 @@
     drawer.querySelector('.cdash-name').textContent = card.querySelector('.cdash-name').textContent;
     drawer.querySelector('.cdash-drole').textContent = card.querySelector('.cdash-role').textContent;
     dl.textContent = '';
-    dl.appendChild(row('Email', card.querySelector('.cdash-mail span').textContent));
-    dl.appendChild(row('Phone', card.querySelector('.cdash-tel').textContent));
-    FIELDS.forEach(function (f) { dl.appendChild(row(f[1], card.getAttribute('data-' + f[0]))); });
+    [].forEach.call(card.querySelector('.cdash-rec').children, function (n) { dl.appendChild(n.cloneNode(true)); });
     drawer.scrollTop = 0;
     opener = btn;
     cards.forEach(function (c) { c.querySelector('.cdash-more').setAttribute('aria-expanded', String(c === card)); });
