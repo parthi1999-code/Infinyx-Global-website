@@ -104,11 +104,14 @@
     if (!d.open || d.classList.contains('closing')) return;
     if (reduce) { d.close(); return; }
     d.classList.add('closing');
-    d.addEventListener('animationend', function done(e) {
-      if (e.target !== d || e.pseudoElement) return;
-      d.removeEventListener('animationend', done);
-      d.classList.remove('closing'); d.close();
-    });
+    // close when the slide-out ends, or after 500ms if the browser isn't animating (background tab etc.)
+    var t = setTimeout(finish, 500);
+    function onEnd(e) { if (e.target === d && !e.pseudoElement) finish(); }
+    function finish() {
+      clearTimeout(t); d.removeEventListener('animationend', onEnd);
+      d.classList.remove('closing'); if (d.open) d.close();
+    }
+    d.addEventListener('animationend', onEnd);
   }
   document.querySelectorAll('[data-jd]').forEach(function (b) {
     b.addEventListener('click', function () { open(document.getElementById(b.getAttribute('data-jd')), b); });
