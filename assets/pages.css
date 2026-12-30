@@ -703,7 +703,7 @@ a.cio-chip svg:last-child{width:14px;height:14px;color:var(--accent)}
 /* end Content Marketing additions */
 
 /* Careers page */
-.cr-hero .pg-ui{margin-bottom:96px}
+.pg-hero.cr-hero{padding-bottom:120px}
 .cr-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px;align-items:start}
 .cr-job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;display:flex;flex-direction:column;scroll-margin-top:110px;transition:border-color .25s,box-shadow .25s}
 .cr-job:hover{border-color:#c4d3ee;box-shadow:0 16px 40px rgba(10,30,80,.08)}
@@ -741,10 +741,10 @@ a.cio-chip svg:last-child{width:14px;height:14px;color:var(--accent)}
 .cr-alert p{margin:10px 0 0;font-size:16px;line-height:1.65;color:var(--ink-2);max-width:860px}
 @media (max-width:1024px){
   .cr-jobs{grid-template-columns:minmax(0,1fr)}
-  .cr-hero .pg-ui{margin-bottom:72px}
+  .pg-hero.cr-hero{padding-bottom:96px}
 }
 @media (max-width:734px){
-  .cr-hero .pg-ui{margin-bottom:56px}
+  .pg-hero.cr-hero{padding-bottom:72px}
   .cr-job{padding:24px}
   .cr-job h3{font-size:23px}
   .cr-job .btn{align-self:stretch;justify-content:space-between;white-space:normal;line-height:1.3;text-align:left}
