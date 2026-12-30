@@ -701,3 +701,56 @@ a.cio-chip svg:last-child{width:14px;height:14px;color:var(--accent)}
 .pg-intro-in > .h2 + p{font-size:clamp(19px,1.75vw,23px);line-height:1.5;max-width:880px;margin:22px auto 0}
 .faq-head .h2{text-wrap:balance}
 /* end Content Marketing additions */
+
+/* Careers page */
+.cr-hero .pg-ui{margin-bottom:96px}
+.cr-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px;align-items:start}
+.cr-job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;display:flex;flex-direction:column;scroll-margin-top:110px;transition:border-color .25s,box-shadow .25s}
+.cr-job:hover{border-color:#c4d3ee;box-shadow:0 16px 40px rgba(10,30,80,.08)}
+.cr-job-top{display:flex;flex-wrap:wrap;gap:8px}
+.cr-job h3{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.25;letter-spacing:-.015em;margin:18px 0 0}
+.cr-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0 0;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cr-meta div{background:var(--cream);padding:12px 16px;min-width:0}
+.cr-meta dt{font-size:12.5px;color:var(--muted)}
+.cr-meta dd{margin:3px 0 0;font-size:15px;font-weight:500;color:var(--ink)}
+.cr-ph{display:inline-block;color:#b8430c;background:#fff1e6;border-radius:4px;padding:0 5px;font-size:13px;line-height:1.6}
+.cr-job > p{margin:22px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.cr-job h4{font-family:var(--display);font-weight:500;font-size:16px;margin:26px 0 0;color:var(--ink)}
+.cr-ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cr-ul li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.cr-ul .ck{width:20px;height:20px;margin-top:1px;border-radius:50%;background:rgba(0,117,255,.1);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.cr-ul .ck svg{width:11px;height:11px}
+.cr-job .btn{margin-top:30px;align-self:flex-start}
+.cr-any{grid-column:1/-1;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 32px;border-radius:14px;background:var(--card);border:1px dashed #b9c6de;scroll-margin-top:110px}
+.cr-any-ic{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center}
+.cr-any-ic svg{width:20px;height:20px}
+.cr-any h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin:0}
+.cr-any p{margin:6px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.cr-team .x{background:rgba(0,117,255,.16);color:#8ec2ff}
+.pg-dark .da-link{color:#8ec2ff}
+.pg-dark .da-link:hover{color:#fff}
+.cr-fair{background:var(--card);border-color:transparent;justify-content:flex-start}
+.cr-fair:hover{border-color:transparent;box-shadow:none}
+.cr-fair-ic{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center}
+.cr-fair-ic svg{width:18px;height:18px}
+.cr-fair p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.cr-alert{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;align-items:start;padding:36px;border-radius:14px;background:#fff6ef;border:1px solid #ffd9bf}
+.cr-alert-ic{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid #ffd9bf;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.cr-alert-ic svg{width:22px;height:22px}
+.cr-alert h2{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.3vw,28px);line-height:1.25;letter-spacing:-.015em;margin:4px 0 0;color:var(--ink)}
+.cr-alert p{margin:10px 0 0;font-size:16px;line-height:1.65;color:var(--ink-2);max-width:860px}
+@media (max-width:1024px){
+  .cr-jobs{grid-template-columns:minmax(0,1fr)}
+  .cr-hero .pg-ui{margin-bottom:72px}
+}
+@media (max-width:734px){
+  .cr-hero .pg-ui{margin-bottom:56px}
+  .cr-job{padding:24px}
+  .cr-job h3{font-size:23px}
+  .cr-job .btn{align-self:stretch;justify-content:space-between;white-space:normal;line-height:1.3;text-align:left}
+  .cr-meta div{padding:10px 12px}
+  .cr-any{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px}
+  .cr-any .btn{justify-self:start}
+  .cr-alert{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px}
+}
+/* end Careers page */
