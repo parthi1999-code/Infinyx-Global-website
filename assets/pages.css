@@ -792,3 +792,10 @@ html.cr-lock{overflow:hidden}
   .cr-alert{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px}
 }
 /* end Careers page */
+
+/* SMO page: heading levels from the content doc, styled like the shared parts */
+.pg-pillar h2{font-size:21px;line-height:1.3;margin:18px 0 0;color:#fff}
+.pg-prob h3{font-size:18px;letter-spacing:-.01em}
+.pg-gi h3{font-size:18px;letter-spacing:-.01em;margin-top:14px}
+.fq-q{margin:0;font:inherit;letter-spacing:inherit}
+/* end SMO page */
